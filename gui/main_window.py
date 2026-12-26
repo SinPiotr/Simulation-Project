@@ -20,10 +20,12 @@ class MainWindow(QWidget):
         
 
         
-
+    # Main loop
     def MainLoop(self):
         self.update()
 
+
+    # function drawing all window elements
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
@@ -31,5 +33,6 @@ class MainWindow(QWidget):
         self.sim.tank1.Draw(p)
         self.sim.tank2.Draw(p)
         self.sim.pipe1.Draw(p)
+        self.sim.tank1.valve.Draw(p)
 
 

@@ -2,6 +2,7 @@ from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QLabel
 from PyQt5.QtCore import Qt, QTimer, QPointF
 from PyQt5.QtGui import QPainter, QColor, QPen, QPainterPath
 from model.tank import Tank
+from gui.valve_view import ValveDraw
 
 class TankDraw:
     def __init__(self, x, y, heigth, width, fluid_color, name=""):
@@ -10,7 +11,8 @@ class TankDraw:
         self.heigth = heigth
         self.width = width
         self.fluid_color = fluid_color
-        self.tank_model = Tank()
+        self.model = Tank()
+        self.valve = ValveDraw(self.BottomMiddlePipePoint(), self.fluid_color)
         self.name = name
     
 
@@ -18,8 +20,8 @@ class TankDraw:
 
     def Draw(self, painter):
         
-        c_level = self.tank_model.CurrentLevel()
-        if c_level > 0:
+        
+        if self.model.CurrentLevel() > 0:
             h_fluid = self.heigth * c_level
             y_start = self.y + self.heigth - h_fluid
             painter.setPen(Qt.NoPen)
