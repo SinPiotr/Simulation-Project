@@ -11,12 +11,14 @@ class PipeDraw:
         self.thickness = thickness
         self.pipe_color = p_color
         self.fluid_color = f_color
-        self.model = Pipe()
+        self.model = Pipe() # logic of the pipe
         
     def Draw(self, painter):
-        if len(self.points) < 2:
+
+        if len(self.points) < 2: # pipe need 3 or more reference points
             return
 
+        # setting a path for drawing a pipe
         path = QPainterPath()
         path.moveTo(self.points[0])
 
@@ -28,8 +30,12 @@ class PipeDraw:
         painter.setBrush(Qt.NoBrush)
         painter.drawPath(path)
 
+        # drawing flowwing fluid in the pipe
         if self.model.GetFlow():
             fluid_pen = QPen(self.fluid_color, self.thickness - 4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
             painter.setPen(fluid_pen)
             painter.drawPath(path)
         
+
+    def GetFluidColor(self):
+        return self.fluid_color

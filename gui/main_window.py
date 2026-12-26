@@ -34,5 +34,7 @@ class MainWindow(QWidget):
         self.sim.tank2.Draw(p)
         self.sim.pipe1.Draw(p)
         self.sim.tank1.valve.Draw(p)
+        self.sim.pump1.Draw(p, self.sim.pipe1.model.GetFlow(), self.sim.pipe1.GetFluidColor())
+        self.sim.pipe2.Draw(p)
 
 

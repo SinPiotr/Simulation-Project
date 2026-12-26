@@ -20,15 +20,15 @@ class TankDraw:
 
     def Draw(self, painter):
         
-        
+        # drawing fluid inside the tank
         if self.model.CurrentLevel() > 0:
             h_fluid = self.heigth * c_level
             y_start = self.y + self.heigth - h_fluid
             painter.setPen(Qt.NoPen)
             painter.setBrush(self.fluid_color)
-            painter.drawRect(int(self.x + 3), int(y_start), int(self.width - 6), int(h_cieczy - 2))
+            painter.drawRect(int(self.x + 3), int(y_start), int(self.width - 6), int(h_fluid - 2))
 
-
+        # drawing tank walls
         pen = QPen(Qt.white, 4)
         pen.setJoinStyle(Qt.MiterJoin)
         painter.setPen(pen)

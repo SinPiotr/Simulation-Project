@@ -6,6 +6,6 @@ from gui.main_window import MainWindow
 
 
 app = QApplication(sys.argv)
-okno = MainWindow()
-okno.show()
+window = MainWindow()
+window.show()
 sys.exit(app.exec_())
