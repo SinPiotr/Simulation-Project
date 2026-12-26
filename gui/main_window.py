@@ -2,7 +2,7 @@ import sys
 from PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QLabel
 from PyQt5.QtCore import Qt, QTimer, QPointF
 from PyQt5.QtGui import QPainter, QColor, QPen, QPainterPath
-from gui.tank_view import TankDraw
+from model.simulation import Simulation
 
 class MainWindow(QWidget):
     def __init__(self):
@@ -16,8 +16,9 @@ class MainWindow(QWidget):
         self.timer = QTimer()
         self.timer.timeout.connect(self.MainLoop)
 
-        # adding tanks, pipes and other stuf
-        self.tank1 = TankDraw(50, 50, 100, 200, QColor(0, 120, 255, 200), name="tank1")
+        self.sim = Simulation()
+        
+
         
 
     def MainLoop(self):
@@ -27,6 +28,8 @@ class MainWindow(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
 
-        self.tank1.DrawTank(p)
+        self.sim.tank1.Draw(p)
+        self.sim.tank2.Draw(p)
+        self.sim.pipe1.Draw(p)
 
 

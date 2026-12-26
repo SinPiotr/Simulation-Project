@@ -16,7 +16,7 @@ class TankDraw:
 
 
 
-    def DrawTank(self, painter):
+    def Draw(self, painter):
         
         c_level = self.tank_model.CurrentLevel()
         if c_level > 0:
