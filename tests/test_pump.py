@@ -10,6 +10,7 @@ def pump():
 def test_InitialState(pump):
     assert pump.speed == 10.0
     assert pump.pumping is False
+    assert pump.flow is False
     assert pump.IfPumping() is False
 
 # testing initial state with diffrent parameters

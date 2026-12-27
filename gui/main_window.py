@@ -18,7 +18,7 @@ class MainWindow(QWidget):
 
         self.sim = Simulation()
         
-
+        # setting all buttons/sliders
         
     # Main loop
     def MainLoop(self):
@@ -27,14 +27,16 @@ class MainWindow(QWidget):
 
     # function drawing all window elements
     def paintEvent(self, event):
-        p = QPainter(self)
-        p.setRenderHint(QPainter.Antialiasing)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
 
-        self.sim.tank1.Draw(p)
-        self.sim.tank2.Draw(p)
-        self.sim.pipe1.Draw(p)
-        self.sim.tank1.valve.Draw(p)
-        self.sim.pump1.Draw(p, self.sim.pipe1.model.GetFlow(), self.sim.pipe1.GetFluidColor())
-        self.sim.pipe2.Draw(p)
+        # loops to draw elements t = tanks, p = pumps, pi = pipes
+        for t in self.sim.tanks:
+           t.Draw(painter)
+           t.valve.Draw(painter)
+
+        for p in self.sim.pumps: p.Draw(painter)
+
+        for pi in self.sim.pipes: pi.Draw(painter)
 
 

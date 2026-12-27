@@ -43,7 +43,7 @@ class TankDraw:
     def TopMiddlePipePoint(self):
         return(self.x + self.width / 2, self.y)
 
-    def TopLeftPipePoiont(self):
+    def TopLeftPipePoint(self):
         return (self.x + self.width / 4, self.y)
 
     def TopRigthPipePoint(self):

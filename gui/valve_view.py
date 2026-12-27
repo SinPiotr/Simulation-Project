@@ -19,10 +19,10 @@ class ValveDraw:
             pen = QPen(self.fluid_color, 4)
             pen.setJoinStyle(Qt.MiterJoin)
             painter.setPen(pen)
-            painter.drawLine(self.x - 8, self.y, self.x + 8, self.y)
+            painter.drawLine(int(self.x - 8), int(self.y), int(self.x + 8), int(self.y))
         else:
             painter.drawText(int(self.x - 50), int(self.y + 15), "Close")
             pen = QPen(Qt.white, 4)
             pen.setJoinStyle(Qt.MiterJoin)
             painter.setPen(pen)
-            painter.drawLine(self.x - 8, self.y, self.x + 8, self.y)
+            painter.drawLine(int(self.x - 8), int(self.y), int(self.x + 8), int(self.y))

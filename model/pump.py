@@ -5,6 +5,7 @@ class Pump:
 
         self.speed = speed
         self.pumping = False
+        self.flow = False
 
     def Switch(self):
         self.pumping = not self.pumping
