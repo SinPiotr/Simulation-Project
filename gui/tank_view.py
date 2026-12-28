@@ -22,7 +22,7 @@ class TankDraw:
         
         # drawing fluid inside the tank
         if self.model.CurrentLevel() > 0:
-            h_fluid = self.heigth * c_level
+            h_fluid = self.heigth * self.model.level
             y_start = self.y + self.heigth - h_fluid
             painter.setPen(Qt.NoPen)
             painter.setBrush(self.fluid_color)

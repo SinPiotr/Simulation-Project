@@ -8,7 +8,7 @@ class Tank:
         
     # function to addding more fluid to tank
     def AddFluid(self, ammount):
-        if ammount >= 0:
+        if ammount >= 0.0:
             free_space = self.capacity - self.current_ammount  # caltulating free space in the tank
             added = min(free_space, ammount) # chekcing with are smaller free space or adding value and selecting that value to add
             self.current_ammount += added
@@ -19,7 +19,7 @@ class Tank:
 
     # funtcion to removing fluid from tank
     def RemoveFluid(self, ammount):
-        if ammount >= 0:
+        if ammount >= 0.0:
             removed = min(self.current_ammount, ammount)
             self.current_ammount -= removed
             self.UpdateLevel()

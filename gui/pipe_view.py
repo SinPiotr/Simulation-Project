@@ -31,7 +31,7 @@ class PipeDraw:
         painter.drawPath(path)
 
         # drawing flowwing fluid in the pipe
-        if self.model.GetFlow():
+        if self.model.current_ammount > 0.0:
             fluid_pen = QPen(self.fluid_color, self.thickness - 4, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
             painter.setPen(fluid_pen)
             painter.drawPath(path)
